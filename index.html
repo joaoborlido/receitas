@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recipe picker</title>
+<meta name="description" content="Pick something to cook and follow it step by step.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c3faa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Recipes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<main id="home">
+  <header id="top">
+    <h1>What are we cooking?</h1>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input id="q" type="search" placeholder="Dish or ingredients you have" autocomplete="off" enterkeyhint="search" aria-label="Search dishes or ingredients">
+      <button id="qx" aria-label="Clear search" hidden>×</button>
+    </div>
+  </header>
+  <nav id="types" aria-label="Kind of food"></nav>
+  <div id="tools">
+    <button id="fbtn" class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Filters<b id="fn" hidden></b></button>
+    <div id="quick"></div>
+  </div>
+  <div id="bar"><p id="count" role="status"></p><button id="reset" hidden>Clear all</button></div>
+  <div id="grid"></div>
+</main>
+<section id="page" hidden></section>
+<nav id="tabs" aria-label="Main">
+  <button data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>Browse</button>
+  <button data-go="pick"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01"/></svg>Pick for me</button>
+  <button data-go="saved"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.500 15.3 12 20 12 20z"/></svg>Saved</button>
+  <button data-go="shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.200 12H6.200zM9 8V6.500a3 3 0 0 1 6 0V8"/></svg>Shopping<b id="sn" hidden></b></button>
+</nav>
+<div id="timers" aria-live="polite"></div>
+<dialog id="sheet" aria-label="Filters"></dialog>
+<div id="toast" role="status"></div>
+<script src="recipes.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
