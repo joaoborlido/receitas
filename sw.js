@@ -1,5 +1,5 @@
 // Lets the app open with no signal. Pages and data: newest first, saved copy if offline. Photos: saved copy first.
-const C = "recipes-v3", SHELL = ["./", "style.css?v=3", "app.js?v=3", "recipes.js?v=3", "manifest.webmanifest", "icon-180.png"];
+const C = "recipes-v4", SHELL = ["./", "style.css?v=4", "app.js?v=4", "recipes.js?v=4", "manifest.webmanifest", "icon-180.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))) });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("recipes-") && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 const put = (req, res) => { if (res.ok) { const copy = res.clone(); caches.open(C).then(c => c.put(req, copy)) } return res };
