@@ -135,7 +135,7 @@ function drawRecipe(r) {
   <div class="acts">${r.st ? `<a class="go" href="#c=${r.id}">Start cooking</a>` : `<a class="go" href="${r.u}" target="_blank" rel="noopener">${ICON.play}Watch the video</a>`}
   ${r.st ? `<a class="alt" href="${r.u}" target="_blank" rel="noopener">${ICON.play}Video</a>` : ""}${r.n ? `<button class="alt" id="addshop">${ICON.bag}${shop.some(s => s.id === r.id) ? "On your list" : "Shopping list"}</button>` : ""}</div>
   ${!r.n && !r.st ? `<p class="info">Nothing is written down for this one. The recipe is only in the video.</p>` : !r.st ? `<p class="info">The steps are only in the video. The ingredients are below.</p>` : ""}
-  ${r.v === 1 ? `<p class="info">Written down from what's said in the video, so an amount is missing where the creator doesn't say it.</p>` : r.v === 2 ? `<p class="info">Ingredients are from the creator's caption. Steps are written down from the video.</p>` : ""}
+  ${r.v === 3 ? `<p class="info">Written down by watching the video, which has no spoken or written recipe. Check it for anything that looks unclear.</p>` : r.v === 1 ? `<p class="info">Written down from what's said in the video, so an amount is missing where the creator doesn't say it.</p>` : r.v === 2 ? `<p class="info">Ingredients are from the creator's caption. Steps are written down from the video.</p>` : ""}
   ${r.n ? `<div class="h"><h2>Ingredients</h2>${scaleHTML()}</div><div id="ings">${ingHTML(r, "i")}</div>` : ""}
   ${r.st ? `<div class="h"><h2>Steps</h2></div><ol class="steps">${r.st.map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol>` : ""}
   ${r.no ? `<div class="h"><h2>Notes</h2></div><ul class="notes">${r.no.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
